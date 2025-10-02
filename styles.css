@@ -1,0 +1,80 @@
+/* CleanCity Styles - Minimal Custom CSS */
+
+:root {
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --info-color: #0dcaf0;
+    --danger-color: #dc3545;
+}
+
+/* Custom animations and transitions */
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+}
+
+.btn {
+    transition: all 0.2s ease-in-out;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+/* Achievement badge animation */
+.badge-earned {
+    animation: bounceIn 0.6s ease-out;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Chart container responsive */
+#recyclingChart {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Custom toast styles */
+.toast-success {
+    border-left: 4px solid var(--success-color);
+}
+
+.toast-achievement {
+    border-left: 4px solid var(--warning-color);
+    background: linear-gradient(135deg, #fff3cd, #fefdf7);
+}
+
+/* Smooth navbar transition */
+.navbar {
+    transition: background-color 0.8s ease;
+}
+.nav-item {
+  position: relative;
+  text-decoration: none;
+  color: black;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: white;
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover::after {
+  width: 50%;
+}

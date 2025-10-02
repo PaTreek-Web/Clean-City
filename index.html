@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanCity - Interactive Waste Management Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-success shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold" href="index.html">
+                <i class="bi bi-recycle me-2"></i>CleanCity
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-white active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="waste-categories.html">Waste Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="recycling-tracker.html">Recycling Tracker</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="pledge.html">Pledge</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero text-white py-5" style="margin-top: 76px;background-image: url('waste-background.jpg'); background-size: cover; background-position: center; height: 100vh;">
+        <div class="container">
+            <div class="row align-items-center min-vh-75">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Track Your Impact, Save Our Planet</h1>
+                    <p class="lead mb-4">Join thousands of eco-warriors in making a difference. Track your recycling efforts, learn about waste management, and pledge to create a cleaner city.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="recycling-tracker.html" class="btn btn-success btn-lg">Start Tracking</a>
+                        <a href="waste-categories.html" class="btn btn-outline-light btn-lg">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                    <i class="bi bi-globe text-light" style="font-size: 12rem; opacity: 0.8;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="bi bi-people-fill text-success mb-3" style="font-size: 3rem;"></i>
+                            <h3 class="fw-bold" id="userCount">1,247</h3>
+                            <p class="text-muted">Active Users</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="bi bi-recycle text-primary mb-3" style="font-size: 3rem;"></i>
+                            <h3 class="fw-bold" id="recycledCount">12,543</h3>
+                            <p class="text-muted">Items Recycled</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="bi bi-award-fill text-warning mb-3" style="font-size: 3rem;"></i>
+                            <h3 class="fw-bold" id="pledgeCount">892</h3>
+                            <p class="text-muted">Pledges Made</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recycling Facts Carousel -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Did You Know?</h2>
+            <div id="factsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#factsCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#factsCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#factsCarousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#factsCarousel" data-bs-slide-to="3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center p-5">
+                                <i class="bi bi-cup-straw text-danger mb-3" style="font-size: 4rem;"></i>
+                                <h4 class="fw-bold mb-3">Plastic Takes Forever</h4>
+                                <p class="lead">A single plastic bottle can take up to 450 years to decompose in a landfill.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center p-5">
+                                <i class="bi bi-tree-fill text-success mb-3" style="font-size: 4rem;"></i>
+                                <h4 class="fw-bold mb-3">Paper Recycling Saves Trees</h4>
+                                <p class="lead">Recycling one ton of paper saves 17 mature trees, 7,000 gallons of water, and 3 cubic yards of landfill space.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center p-5">
+                                <i class="bi bi-lightning-fill text-warning mb-3" style="font-size: 4rem;"></i>
+                                <h4 class="fw-bold mb-3">Aluminum Can Energy</h4>
+                                <p class="lead">Recycling one aluminum can saves enough energy to run a TV for three hours.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center p-5">
+                                <i class="bi bi-globe text-primary mb-3" style="font-size: 4rem;"></i>
+                                <h4 class="fw-bold mb-3">Glass Is Forever</h4>
+                                <p class="lead">Glass can be recycled endlessly without losing quality or purity.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#factsCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#factsCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-success text-white py-5">
+        <div class="container text-center">
+            <h2 class="mb-4">Ready to Make a Difference?</h2>
+            <p class="lead mb-4">Start tracking your recycling efforts today and join our community of environmental champions.</p>
+            <a href="recycling-tracker.html" class="btn btn-light btn-lg">Get Started Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 CleanCity. Making the world cleaner, one item at a time.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pledge - CleanCity</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-success shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold" href="index.html">
+                <i class="bi bi-recycle me-2"></i>CleanCity
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="waste-categories.html">Waste Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="recycling-tracker.html">Recycling Tracker</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white active" href="pledge.html">Pledge</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="bg-primary text-white py-5" style="margin-top: 76px;">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">Make a Pledge</h1>
+            <p class="lead">Commit to making a positive environmental impact</p>
+        </div>
+    </section>
+
+    <!-- Pledge Stats -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-people-fill text-success mb-2" style="font-size: 2.5rem;"></i>
+                            <h3 class="fw-bold text-success" id="totalPledges">0</h3>
+                            <p class="text-muted">Total Pledges Made</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-person-check-fill text-primary mb-2" style="font-size: 2.5rem;"></i>
+                            <h3 class="fw-bold text-primary" id="yourPledges">0</h3>
+                            <p class="text-muted">Your Pledges</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-calendar-week text-warning mb-2" style="font-size: 2.5rem;"></i>
+                            <h3 class="fw-bold text-warning" id="weeklyGoal">0</h3>
+                            <p class="text-muted">Weekly Goal Items</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pledge Form and List -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Pledge Form -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-success text-white">
+                            <h4 class="mb-0"><i class="bi bi-hand-thumbs-up me-2"></i>Make a Pledge</h4>
+                        </div>
+                        <div class="card-body">
+                            <form id="pledgeForm">
+                                <div class="mb-3">
+                                    <label for="pledgeCategory" class="form-label">Category</label>
+                                    <select class="form-select" id="pledgeCategory" required>
+                                        <option value="">Select category</option>
+                                        <option value="plastic">Plastic</option>
+                                        <option value="organic">Organic</option>
+                                        <option value="ewaste">E-waste</option>
+                                        <option value="paper">Paper</option>
+                                        <option value="glass">Glass</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="pledgeQuantity" class="form-label">Quantity per Week</label>
+                                    <input type="number" class="form-control" id="pledgeQuantity" min="1" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="pledgeAction" class="form-label">Pledge Description</label>
+                                    <textarea class="form-control" id="pledgeAction" rows="3" placeholder="e.g., I pledge to recycle 5 plastic bottles every week" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="bi bi-check-circle me-2"></i>Make Pledge
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Quick Pledge Suggestions -->
+                    <div class="card shadow-sm mt-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0"><i class="bi bi-lightbulb me-2"></i>Quick Pledges</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-success btn-sm quick-pledge" 
+                                        data-category="plastic" data-quantity="10" data-action="Recycle 10 plastic items weekly">
+                                    <i class="bi bi-cup-straw me-2"></i>Recycle 10 plastic items weekly
+                                </button>
+                                <button class="btn btn-outline-success btn-sm quick-pledge"
+                                        data-category="paper" data-quantity="5" data-action="Recycle 5 paper items weekly">
+                                    <i class="bi bi-file-earmark-text me-2"></i>Recycle 5 paper items weekly
+                                </button>
+                                <button class="btn btn-outline-success btn-sm quick-pledge"
+                                        data-category="glass" data-quantity="3" data-action="Recycle 3 glass items weekly">
+                                    <i class="bi bi-cup me-2"></i>Recycle 3 glass items weekly
+                                </button>
+                                <button class="btn btn-outline-success btn-sm quick-pledge"
+                                        data-category="organic" data-quantity="7" data-action="Compost organic waste daily">
+                                    <i class="bi bi-tree-fill me-2"></i>Compost organic waste daily
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pledge List -->
+                <div class="col-lg-6">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0"><i class="bi bi-list-check me-2"></i>Your Pledges</h4>
+                            <span class="badge bg-light text-dark" id="pledgeCount">0</span>
+                        </div>
+                        <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                            <div class="list-group" id="pledgesList">
+                                <div class="text-center text-muted py-4" id="noPledges">
+                                    <i class="bi bi-clipboard-x" style="font-size: 3rem;"></i>
+                                    <p class="mt-2">No pledges yet. Make your first commitment!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievement Progress -->
+                    <div class="card shadow-sm mt-4">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="mb-0"><i class="bi bi-trophy me-2"></i>Achievement Progress</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Pledge Maker</span>
+                                    <span id="pledgeMakerProgress">0/5 pledges</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" id="pledgeMakerBar" style="width: 0%"></div>
+                                </div>
+                                <small class="text-muted">Make 5 pledges to earn this badge</small>
+                            </div>
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Commitment Champion</span>
+                                    <span id="commitmentProgress">0/100 weekly items</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" id="commitmentBar" style="width: 0%"></div>
+                                </div>
+                                <small class="text-muted">Pledge to recycle 100+ items weekly</small>
+                            </div>
+                            <div id="earnedBadges" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Pledges -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">Community Pledges</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">Most Popular Pledge</h5>
+                            <p class="card-text">"Recycle 10 plastic bottles every week"</p>
+                            <small class="text-muted">147 people made this pledge</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">Highest Impact</h5>
+                            <p class="card-text">"Compost all organic waste daily"</p>
+                            <small class="text-muted">Preventing 2.1 tons of waste monthly</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Toast -->
+    <div id="pledgeToast" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 CleanCity. Making the world cleaner, one item at a time.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="pledge.js"></script>
+</body>
+</html>
